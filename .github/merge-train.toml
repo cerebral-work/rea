@@ -1,0 +1,5 @@
+# Opt-in for the vilicus merge train (binary vilicus-train / Glaeda).
+enabled = true
+max_batch = 4
+auto_queue = []
+land_release_please = false

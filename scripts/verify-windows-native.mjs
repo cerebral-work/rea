@@ -280,7 +280,12 @@ process.stdout.write(JSON.stringify({executable:basename(process.execPath),abiVe
     try {
       for (const requested of [
         source.replaceAll("\\", "/"),
-        source.replace(/\\/u, "/"),
+        (() => {
+          const idx = source.indexOf("\\");
+          return idx === -1
+            ? source
+            : `${source.slice(0, idx)}/${source.slice(idx + 1)}`;
+        })(),
       ]) {
         const admitted = native.call("open", [requested]);
         try {
@@ -397,7 +402,12 @@ process.stdout.write(JSON.stringify({executable:basename(process.execPath),abiVe
     assert.equal(await exists(driveRootRuntime.path), false);
     report.controls.driveRootRuntimeParent = true;
     const snapshotOwner = WindowsPrivateRuntime.create(
-      workspace.replace(/\\/u, "/"),
+      (() => {
+        const idx = workspace.indexOf("\\");
+        return idx === -1
+          ? workspace
+          : `${workspace.slice(0, idx)}/${workspace.slice(idx + 1)}`;
+      })(),
       "single-flight-",
     );
     assertObservedFilesystem(snapshotOwner.observation);
